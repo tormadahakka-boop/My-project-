@@ -1,0 +1,434 @@
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diper-z | Portfolio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #ffffff;
+            --text-color: #000000;
+            --nav-bg: rgba(255, 255, 255, 0.8);
+            --border-color: rgba(0, 0, 0, 0.1);
+            --card-bg: #f9f9f9;
+            --accent: #3b82f6;
+        }
+
+        [data-theme='dark'] {
+            --bg-color: #0a0a0a;
+            --text-color: #ffffff;
+            --nav-bg: rgba(10, 10, 10, 0.8);
+            --border-color: rgba(255, 255, 255, 0.1);
+            --card-bg: #111111;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Inter', sans-serif;
+            scroll-behavior: smooth;
+            transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 1s cubic-bezier(0.22, 1, 0.36, 1);
+        }
+
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .hero-title {
+            transition: transform 0.2s ease-out;
+            will-change: transform;
+        }
+
+        ::-webkit-scrollbar {
+            width: 5px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-color);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--text-color);
+        }
+
+        .skill-tag {
+            border: 1px solid var(--border-color);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+        .skill-tag::before {
+            content: '';
+            position: absolute;
+            top: 100%;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--text-color);
+            transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+            z-index: -1;
+        }
+        .skill-tag:hover::before {
+            top: 0;
+        }
+        .skill-tag:hover {
+            color: var(--bg-color);
+            border-color: var(--text-color);
+            transform: translateY(-2px);
+        }
+
+        .project-card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            transition: all 0.3s ease;
+        }
+        .project-card:hover {
+            border-color: var(--text-color);
+            transform: translateY(-5px);
+        }
+
+        .terminal-window {
+            background: #000;
+            color: #fff;
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 12px;
+            padding: 24px;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        @keyframes cursor-blink {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0; }
+        }
+        .cursor {
+            display: inline-block;
+            width: 8px;
+            height: 18px;
+            background: currentColor;
+            margin-left: 4px;
+            animation: cursor-blink 1s infinite;
+            vertical-align: middle;
+        }
+
+        .nav-link {
+            position: relative;
+            transition: opacity 0.3s ease;
+        }
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: -2px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: var(--text-color);
+            transition: width 0.3s ease;
+        }
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        #theme-toggle {
+            cursor: pointer;
+            padding: 8px;
+            border-radius: 50%;
+            transition: all 0.3s ease;
+        }
+        #theme-toggle:hover {
+            background-color: var(--border-color);
+            transform: rotate(15deg);
+        }
+
+        .social-icon-footer {
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .social-icon-footer:hover {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-[var(--nav-bg)] backdrop-blur-md border-b border-[var(--border-color)] px-6 py-4 flex justify-between items-center">
+        <span class="text-xl font-bold tracking-tighter cursor-default">DIper-z</span>
+        
+        <div class="flex items-center gap-6">
+            <div class="space-x-8 text-sm uppercase tracking-widest hidden md:flex">
+                <a href="#skills" class="nav-link">Skills</a>
+                <a href="#projects" class="nav-link">Projects</a>
+                <a href="#vibe" class="nav-link">Vibe</a>
+                <a href="#contact" class="nav-link">Contact</a>
+            </div>
+            
+            <button id="theme-toggle" aria-label="Toggle Theme">
+                <i data-lucide="moon" id="theme-icon" class="w-5 h-5"></i>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero" class="h-screen flex flex-col justify-center px-6 md:px-20 relative overflow-hidden">
+        <div class="z-10">
+            <h1 class="hero-title text-7xl md:text-9xl font-bold tracking-tighter mb-4 select-none">DIPER-Z</h1>
+            <p class="text-xl md:text-2xl font-light max-w-3xl leading-relaxed opacity-80 reveal">
+                Electronics Mechanic. Solar PV Technician. <br class="hidden md:block">
+                Video Editor & <span class="italic text-blue-500">Vibe Coder.</span>
+            </p>
+            <div class="mt-12 reveal">
+                <a href="#projects" class="group flex items-center gap-2 border-b-2 border-[var(--text-color)] pb-1 text-lg font-medium w-fit transition-all hover:gap-4">
+                    View My Projects <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                </a>
+            </div>
+        </div>
+        <div class="absolute top-1/4 right-0 w-64 h-64 bg-blue-500/5 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 left-0 w-96 h-96 bg-yellow-500/5 rounded-full blur-3xl"></div>
+    </section>
+
+    <!-- Skills Section -->
+    <section id="skills" class="py-32 px-6 md:px-20">
+        <h2 class="text-xs uppercase tracking-[0.3em] mb-12 opacity-50 reveal">Expertise</h2>
+        
+        <div class="grid md:grid-cols-3 gap-12">
+            <!-- Technical/Engineering -->
+            <div class="reveal">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <i data-lucide="cpu" class="w-5 h-5"></i> Engineering
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">Electronics Mechanic</span>
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">Solar PV Technician</span>
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">Battery Management</span>
+                </div>
+            </div>
+
+            <!-- Digital/Creative -->
+            <div class="reveal" style="transition-delay: 150ms;">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <i data-lucide="film" class="w-5 h-5"></i> Creative
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">Video Editing</span>
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">2D Animation</span>
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">Capcut</span>
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">Kinemaster</span>
+                </div>
+            </div>
+
+            <!-- Software -->
+            <div class="reveal" style="transition-delay: 300ms;">
+                <h3 class="text-2xl font-bold mb-6 flex items-center gap-2">
+                    <i data-lucide="code" class="w-5 h-5"></i> Software
+                </h3>
+                <div class="flex flex-wrap gap-3">
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">Python</span>
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">RF Modules</span>
+                    <span class="skill-tag px-4 py-2 text-sm rounded-lg cursor-default">Vibe Coding</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Projects Section -->
+    <section id="projects" class="py-32 px-6 md:px-20 bg-[var(--card-bg)]/30">
+        <h2 class="text-xs uppercase tracking-[0.3em] mb-12 opacity-50 reveal">Selected Projects</h2>
+        
+        <div class="grid md:grid-cols-2 gap-8">
+            <!-- Project 1 -->
+            <div class="project-card p-8 rounded-2xl reveal">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="p-3 bg-blue-500/10 rounded-xl">
+                        <i data-lucide="radio" class="w-6 h-6 text-blue-500"></i>
+                    </div>
+                    <span class="text-xs font-mono opacity-50">#Hardware #Wireless</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">RF Module System</h3>
+                <p class="opacity-70 mb-6">Implementing Radio Frequency communication for remote control systems and wireless data transmission protocols.</p>
+                <div class="flex gap-2">
+                    <span class="text-[10px] px-2 py-1 bg-black/5 dark:bg-white/5 rounded">433MHz</span>
+                    <span class="text-[10px] px-2 py-1 bg-black/5 dark:bg-white/5 rounded">Transceiver</span>
+                </div>
+            </div>
+
+            <!-- Project 2 -->
+            <div class="project-card p-8 rounded-2xl reveal" style="transition-delay: 200ms;">
+                <div class="flex justify-between items-start mb-6">
+                    <div class="p-3 bg-green-500/10 rounded-xl">
+                        <i data-lucide="battery-charging" class="w-6 h-6 text-green-500"></i>
+                    </div>
+                    <span class="text-xs font-mono opacity-50">#Energy #Lithium</span>
+                </div>
+                <h3 class="text-2xl font-bold mb-3">Battery Management</h3>
+                <p class="opacity-70 mb-6">Designing BMS solutions for safe lithium-ion charging, cell balancing, and discharge protection in portable electronics.</p>
+                <div class="flex gap-2">
+                    <span class="text-[10px] px-2 py-1 bg-black/5 dark:bg-white/5 rounded">BMS Design</span>
+                    <span class="text-[10px] px-2 py-1 bg-black/5 dark:bg-white/5 rounded">Power Systems</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vibe Coding Section -->
+    <section id="vibe" class="py-32 px-6 md:px-20 bg-black text-white overflow-hidden">
+        <div class="reveal">
+            <h2 class="text-xs uppercase tracking-[0.3em] mb-12 opacity-50 text-white/50">The Workflow</h2>
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div>
+                    <h3 class="text-5xl md:text-6xl font-bold mb-6 italic leading-tight">Vibe<br>Coding</h3>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-8 max-w-lg">
+                        It's about intuition. Blending hardware engineering with rapid software prototyping to bring complex ideas to life.
+                    </p>
+                </div>
+                <div class="terminal-window mono text-sm relative">
+                    <div class="flex gap-2 mb-6 opacity-50">
+                        <div class="w-3 h-3 rounded-full bg-red-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-yellow-500"></div>
+                        <div class="w-3 h-3 rounded-full bg-green-500"></div>
+                    </div>
+                    <div id="terminal-content" class="min-h-[220px]">
+                        <p class="text-green-400">>>> from diperz import hardware, creative</p>
+                        <p class="text-blue-400">>>> diperz.init_project("RF_BMS_Integration")</p>
+                        <p class="mt-2 text-gray-400 italic">// Status: Calibrating RF frequency...</p>
+                        <div class="mt-4 border-l-2 border-gray-800 pl-4">
+                            <p><span class="text-yellow-400">def</span> <span class="text-blue-300">optimize_power</span>():</p>
+                            <p class="pl-4">bms_status = <span class="text-orange-300">"Healthy"</span></p>
+                            <p class="pl-4">animation = <span class="text-orange-300">"Rendering..."</span></p>
+                            <p class="pl-4"><span class="text-yellow-400">return</span> vibe * technical_skill</p>
+                        </div>
+                        <p class="mt-6 text-white flex items-center">
+                            <span class="mr-2 text-green-500">➜</span>
+                            <span id="typing-text"></span><span class="cursor"></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="py-32 px-6 md:px-20 text-center relative">
+        <div class="reveal">
+            <h2 class="text-6xl md:text-8xl font-bold tracking-tighter mb-12">Let's Talk.</h2>
+            <a href="mailto:chayandipchakma@gmail.com" class="text-xl md:text-3xl border-b border-[var(--text-color)] pb-2 nav-link mb-20 inline-block font-light">chayandipchakma@gmail.com</a>
+            
+            <div class="mt-24 pt-8 border-t border-[var(--border-color)] flex flex-col md:flex-row justify-between items-center text-sm opacity-50 uppercase tracking-widest gap-8">
+                <p>&copy; 2024 Diper-z</p>
+                <div class="flex items-center gap-12">
+                    <a href="https://github.com" target="_blank" class="social-icon-footer flex items-center gap-3 group">
+                        <i data-lucide="github" class="w-6 h-6"></i>
+                        <span class="hidden sm:inline font-medium">GitHub</span>
+                    </a>
+                    <a href="https://instagram.com" target="_blank" class="social-icon-footer flex items-center gap-3 group">
+                        <i data-lucide="instagram" class="w-6 h-6"></i>
+                        <span class="hidden sm:inline font-medium">Instagram</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+
+        // Theme Management
+        const themeToggle = document.getElementById('theme-toggle');
+        const themeIcon = document.getElementById('theme-icon');
+        const html = document.documentElement;
+
+        const savedTheme = localStorage.getItem('theme') || 'light';
+        html.setAttribute('data-theme', savedTheme);
+        updateIcon(savedTheme);
+
+        themeToggle.addEventListener('click', () => {
+            const currentTheme = html.getAttribute('data-theme');
+            const newTheme = currentTheme === 'light' ? 'dark' : 'light';
+            html.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            updateIcon(newTheme);
+        });
+
+        function updateIcon(theme) {
+            themeIcon.setAttribute('data-lucide', theme === 'dark' ? 'sun' : 'moon');
+            lucide.createIcons();
+        }
+
+        // Hero Parallax
+        document.addEventListener('mousemove', (e) => {
+            const title = document.querySelector('.hero-title');
+            if (title) {
+                const x = (window.innerWidth / 2 - e.pageX) / 60;
+                const y = (window.innerHeight / 2 - e.pageY) / 60;
+                title.style.transform = `translateX(${x}px) translateY(${y}px)`;
+            }
+        });
+
+        // Scroll Reveal
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) entry.target.classList.add('visible');
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Terminal Typing
+        const phrases = [
+            "Balancing battery cells...",
+            "Tuning RF frequencies...",
+            "Rendering 2D animation...",
+            "Vibe Coding active."
+        ];
+        let phraseIdx = 0;
+        let charIdx = 0;
+        let isDeleting = false;
+        const typingElement = document.getElementById('typing-text');
+
+        function type() {
+            const currentPhrase = phrases[phraseIdx];
+            typingElement.textContent = isDeleting 
+                ? currentPhrase.substring(0, charIdx - 1) 
+                : currentPhrase.substring(0, charIdx + 1);
+            
+            charIdx = isDeleting ? charIdx - 1 : charIdx + 1;
+
+            let typeSpeed = isDeleting ? 40 : 80;
+
+            if (!isDeleting && charIdx === currentPhrase.length) {
+                isDeleting = true;
+                typeSpeed = 2000;
+            } else if (isDeleting && charIdx === 0) {
+                isDeleting = false;
+                phraseIdx = (phraseIdx + 1) % phrases.length;
+                typeSpeed = 500;
+            }
+
+            setTimeout(type, typeSpeed);
+        }
+
+        window.onload = () => {
+            type();
+            document.querySelector('.reveal')?.classList.add('visible');
+        };
+    </script>
+</body>
+</html>
+
+```
